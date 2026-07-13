@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yasmin Inturn — Desenvolvedora Back-end</title>
+<meta name="description" content="Yasmin Inturn, Desenvolvedora Back-end na LRX TECH. AdvPL, SQL, Python, automação e integrações.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <button class="brand" id="go-home-brand">
+      <span class="spark">✦</span>
+      <span class="name">Yasmin Inturn</span>
+    </button>
+    <nav class="site-nav">
+      <button data-view="home" data-i18n="navHome">Início</button>
+      <button data-view="about" data-i18n="navAbout">Sobre</button>
+      <button data-view="contact" data-i18n="navContact">Contato</button>
+    </nav>
+    <div class="header-actions">
+      <button id="lang-toggle" class="pill-btn" title="Português / English">EN</button>
+      <button id="theme-toggle" class="pill-btn" title="Light / Dark">☾</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===================== HOME ===================== -->
+  <section id="view-home" class="view">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="hero-kicker">✦ <span data-i18n="heroKicker">DESENVOLVEDORA BACK-END</span></div>
+        <h1>Yasmin Inturn.</h1>
+        <h2 class="hero-role" data-i18n="heroRole">Desenvolvedora Back-end</h2>
+        <p class="hero-desc" data-i18n="heroDesc">Perfil analítico e criativo, unindo computação em nuvem, automações e dados em engenharia de software — com customização de ERP TOTVS Protheus, automações em Python e SQL.</p>
+        <div class="hero-cta">
+          <button class="btn-primary" data-view="about" data-i18n="heroCta1">SOBRE MIM</button>
+          <button class="btn-secondary" data-view="contact" data-i18n="heroCta2">CONTATO</button>
+        </div>
+      </div>
+
+      <div class="code-card">
+        <div class="titlebar">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+          <span class="filename">developer.ts</span>
+        </div>
+        <pre><code><span class="tok-kw">const</span> <span class="tok-prop">yasmin</span> = {
+  <span class="tok-key">role</span>: <span class="tok-str">"Back-end Developer"</span>,
+  <span class="tok-key">company</span>: <span class="tok-str">"LRX TECH"</span>,
+  <span class="tok-key">stack</span>: [<span class="tok-str">"AdvPL"</span>, <span class="tok-str">"SQL"</span>, <span class="tok-str">"Python"</span>],
+  <span class="tok-key">focus</span>: <span class="tok-str">"ERP • Cloud • Automation"</span>,
+  <span class="tok-key">studying</span>: <span class="tok-str">"Internet Systems @ UNIVALI"</span>,
+  <span class="tok-key">contact</span>: <span class="tok-str">"inturnyasmin@gmail.com"</span>,
+}; <span class="tok-cmt">// <span data-i18n="codeComment">pronta para a próxima missão</span></span></code></pre>
+        <div class="statusbar">
+          <span>TypeScript · UTF-8</span><span>Ln 8, Col 2</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="marquee-wrap">
+      <div class="marquee-label" data-i18n="stackLabel">STACK PRINCIPAL</div>
+      <div class="marquee-mask">
+        <div class="marquee-track" id="marquee-track"></div>
+      </div>
+    </div>
+
+    <div class="creator-strip">
+      <div class="creator-copy">
+        <div class="creator-kicker">★ <span data-i18n="creatorKicker">CRIADORA DE CONTEÚDO</span></div>
+        <div class="creator-desc" data-i18n="creatorDesc">Faço vídeos educativos e humorísticos sobre programação ;)</div>
+      </div>
+      <div class="creator-links">
+        <a href="https://www.instagram.com/yas.inturn" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com/@yas.int" target="_blank" rel="noopener">TikTok</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SOBRE ===================== -->
+  <section id="view-about" class="view">
+    <aside class="about-aside">
+      <div class="profile-photo-frame" id="profile-photo-frame">
+        <img id="profile-photo" src="assets/yasmin.jpeg" alt="Yasmin Inturn" onerror="this.remove(); document.getElementById('profile-photo-fallback').style.display='flex';">
+        <div class="initials" id="profile-photo-fallback" style="display:none">YI</div>
+      </div>
+      <div class="about-id">
+        <div class="about-name">Yasmin Inturn</div>
+        <div class="about-subtitle" data-i18n="aboutSubtitle">Desenvolvedora Back-end · Criadora de Conteúdo</div>
+        <div class="about-location">✦ Itajaí, Santa Catarina — Brasil</div>
+      </div>
+      <div class="about-links">
+        <a href="https://github.com/yasmini-mp3" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/yasmin-inturn-894279315/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:inturnyasmin@gmail.com">Email</a>
+      </div>
+      <div class="about-langs" data-i18n="languages">Português nativo · Inglês avançado</div>
+    </aside>
+
+    <div class="about-main">
+      <div class="block">
+        <div class="block-label">✦ <span data-i18n="introLabel">INTRODUÇÃO</span></div>
+        <p class="intro-1" data-i18n="intro1">Desenvolvedora Back-end com um perfil analítico e criativo, valorizo a colaboração e buscas inovadoras que unam computação em nuvem, automações e dados em engenharia de software.</p>
+        <p class="intro-2" data-i18n="intro2">Minha experiência inclui customização de ERP de sistemas TOTVS Protheus, automações em Python e Selenium e tabelas SQL. Sou proativa na exploração de novas tecnologias, sempre com foco em boas práticas de desenvolvimento (Git/GitHub).</p>
+      </div>
+
+      <div class="block">
+        <div class="block-label">★ <span data-i18n="currentLabel">FUNÇÃO ATUAL</span></div>
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">LRX TECH</div>
+            <div class="card-sub"><span data-i18n="lrxRole">Desenvolvedora AdvPL</span> · Freelance</div>
+            <div class="card-period" data-i18n="lrxPeriod">ABR 2026 — PRESENTE</div>
+          </div>
+          <div class="card-location">Itajaí, SC · <span data-i18n="remote">Remoto</span></div>
+          <ul id="lrx-bullets"></ul>
+          <div class="tag-row">
+            <span>ADVPL</span><span>SQL</span><span>TOTVS Protheus</span><span>TDS VSCode</span><span>CNAB</span><span>Git</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">✦ <span data-i18n="eduLabel">FORMAÇÃO ACADÊMICA</span></div>
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title sm">Universidade do Vale do Itajaí — UNIVALI</div>
+            <div class="card-period">2026 — 2028</div>
+          </div>
+          <div class="card-sub" style="font-size:14.5px;font-weight:700;color:var(--pf-text)" data-i18n="eduCourse">Curso Superior de Tecnologia (CST) — Sistemas para Internet</div>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">⚔ <span data-i18n="volLabel">VOLUNTARIADO</span></div>
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title sm">Servidor dos Programadores</div>
+            <div class="card-sub" data-i18n="volRole">Suporte · Ciência e tecnologia</div>
+            <div class="card-period" data-i18n="volPeriod">FEV 2026 — PRESENTE</div>
+          </div>
+          <p data-i18n="volDesc">Criação de conteúdo educacional e apoio técnico a membros da comunidade, com participação na organização de eventos do servidor. Hoje somos mais de 20 mil desenvolvedores!</p>
+          <a class="cta" href="https://discord.gg/programador" target="_blank" rel="noopener"><span data-i18n="volCta">Entrar no servidor</span> →</a>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">✎ <span data-i18n="skillsLabel">EXPERTISE TÉCNICA</span></div>
+        <div class="skills-grid" id="skills-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CONTATO ===================== -->
+  <section id="view-contact" class="view">
+    <div class="contact-head">
+      <div class="contact-kicker">✉ <span data-i18n="contactKicker">CONTATO</span></div>
+      <h2 data-i18n="contactTitle">Vamos conversar!</h2>
+      <p class="contact-desc" data-i18n="contactDesc">Aberta a novas oportunidades, colaborações e um bom papo sobre tecnologia. Me encontre em qualquer um desses lugares.</p>
+    </div>
+    <div class="contact-grid">
+      <a class="contact-card" href="mailto:inturnyasmin@gmail.com">
+        <span class="label">EMAIL</span>
+        <span class="value">inturnyasmin@gmail.com</span>
+      </a>
+      <a class="contact-card" href="https://github.com/yasmini-mp3" target="_blank" rel="noopener">
+        <span class="label">GITHUB</span>
+        <span class="value">yasmini-mp3</span>
+      </a>
+      <a class="contact-card" href="https://www.linkedin.com/in/yasmin-inturn-894279315/" target="_blank" rel="noopener">
+        <span class="label">LINKEDIN</span>
+        <span class="value">yasmin-inturn</span>
+      </a>
+      <a class="contact-card" href="https://www.instagram.com/yas.inturn" target="_blank" rel="noopener">
+        <span class="label">INSTAGRAM</span>
+        <span class="value">@yas.inturn</span>
+      </a>
+      <a class="contact-card wide" href="https://www.tiktok.com/@yas.int" target="_blank" rel="noopener">
+        <span class="label">TIKTOK</span>
+        <span class="value">@yas.int</span>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" data-i18n="footer">Yasmin Inturn · © 2026</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
