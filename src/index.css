@@ -50,6 +50,10 @@ body {
   transition: background .3s;
 }
 
+#root {
+  display: contents;
+}
+
 a { color: var(--pf-accent-dark); text-decoration: none; }
 a:hover { color: var(--pf-heading); }
 html[data-pf-theme="dark"] a { color: var(--pf-accent); }
