@@ -11,7 +11,7 @@ export default function Contact({ t }) {
           <span className="label">EMAIL</span>
           <span className="value">inturnyasmin@gmail.com</span>
         </a>
-        <a className="contact-card" href="https://github.com/yasmini-mp3" target="_blank" rel="noopener">
+        <a className="contact-card" href="https://github.com/yasmin-inturn" target="_blank" rel="noopener">
           <span className="label">GITHUB</span>
           <span className="value">yasmini-mp3</span>
         </a>

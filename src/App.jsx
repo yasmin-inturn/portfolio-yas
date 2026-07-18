@@ -7,6 +7,21 @@ import Contact from './components/views/Contact'
 import LiquidEther from './components/LiquidEther'
 import { T } from './i18n'
 
+function canRunLiquidBg() {
+  try {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false
+    const canvas = document.createElement('canvas')
+    const gl = canvas.getContext('webgl2') || canvas.getContext('webgl')
+    if (!gl) return false
+    const ext = gl.getExtension('WEBGL_debug_renderer_info')
+    const renderer = ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)) : ''
+    gl.getExtension('WEBGL_lose_context')?.loseContext()
+    return !/swiftshader|software|llvmpipe/i.test(renderer)
+  } catch {
+    return false
+  }
+}
+
 function safeGet(key, fallback) {
   try { return localStorage.getItem(key) || fallback } catch { return fallback }
 }
@@ -21,6 +36,7 @@ export default function App() {
   const [theme, setTheme] = useState(() => safeGet('yi-theme', 'light'))
   const [lang, setLang] = useState(() => safeGet('yi-lang', 'pt'))
   const [isDesktop, setIsDesktop] = useState(() => window.innerWidth > 768)
+  const [liquidOk] = useState(canRunLiquidBg)
 
   useEffect(() => {
     const mq = window.matchMedia('(min-width: 769px)')
@@ -31,19 +47,19 @@ export default function App() {
 
   function setView(v) {
     if (v === view) return
-    window.scrollTo(0, 0)
 
     const el = viewRef.current
-    const bg = getComputedStyle(document.documentElement).getPropertyValue('--pf-bg').trim()
     gsap.killTweensOf(el)
-    gsap.set(el, { backgroundColor: bg })
 
     gsap.to(el, {
       opacity: 0,
       y: -10,
       duration: 0.16,
       ease: 'power2.in',
-      onComplete: () => setViewState(v)
+      onComplete: () => {
+        window.scrollTo({ top: 0, behavior: 'instant' })
+        setViewState(v)
+      }
     })
   }
 
@@ -53,16 +69,14 @@ export default function App() {
       return
     }
     const el = viewRef.current
+    gsap.killTweensOf(el)
     const tween = gsap.fromTo(el,
       { opacity: 0, y: 14 },
-      {
-        opacity: 1, y: 0, duration: 0.32, ease: 'power3.out',
-        onComplete: () => gsap.set(el, { clearProps: 'backgroundColor' })
-      }
+      { opacity: 1, y: 0, duration: 0.32, ease: 'power3.out', clearProps: 'all' }
     )
     return () => {
       tween.kill()
-      gsap.set(el, { opacity: 0, y: 14 })
+      gsap.set(el, { clearProps: 'all' })
     }
   }, [view])
 
@@ -83,13 +97,8 @@ export default function App() {
     })
   }
 
-  useEffect(() => {
-    document.documentElement.dataset.pfTheme = theme
-  }, [theme])
-
-  useEffect(() => {
-    document.documentElement.lang = lang
-  }, [lang])
+  useEffect(() => { document.documentElement.dataset.pfTheme = theme }, [theme])
+  useEffect(() => { document.documentElement.lang = lang }, [lang])
 
   const t = T[lang]
 
@@ -101,7 +110,7 @@ export default function App() {
 
   return (
     <>
-      {isDesktop && (
+      {isDesktop && liquidOk && (
         <div className="liquid-global-bg">
           <LiquidEther
             colors={['#b04f80', '#d97aa6', '#f3a6c8', '#fdeef5']}
@@ -148,7 +157,6 @@ export default function App() {
             {view === 'contact' && <Contact t={t} />}
           </div>
         </main>
-        <footer className="site-footer">{t.footer}</footer>
       </div>
     </>
   )

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Baloo+2:wght@500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Baloo+2:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&family=Space+Grotesk:wght@700&family=JetBrains+Mono:wght@700&family=Caveat:wght@700&display=swap');
 
 :root {
   --pf-accent: #f3a6c8;
@@ -39,6 +39,7 @@ html[data-pf-theme="dark"] {
 * { box-sizing: border-box; }
 
 
+html { scroll-behavior: smooth; overflow-y: scroll; }
 html, body { margin: 0; padding: 0; }
 
 body {
@@ -131,9 +132,9 @@ button { font-family: inherit; }
 main {
   flex: 1;
   width: 100%;
-  max-width: 1040px;
+  max-width: 1160px;
   margin: 0 auto;
-  padding: 68px 28px 0;
+  padding: 80px 40px 0;
 }
 
 .view { display: none; }
@@ -143,22 +144,31 @@ main {
 #view-home {
   display: none;
   flex-direction: column;
-  gap: 56px;
-  padding: 24px 0 64px;
+  gap: 80px;
+  padding: 48px 0 96px;
 }
 #view-home.active { display: flex; }
 
+.hero-screen {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: calc(100vh - 130px);
+  gap: 40px;
+}
+
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.15fr .85fr;
-  gap: 48px;
+  grid-template-columns: .9fr 1.1fr;
+  gap: 88px;
   align-items: center;
+  flex: 1;
 }
 
 .hero-copy {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 24px;
 }
 
 .hero-kicker {
@@ -170,11 +180,34 @@ main {
 
 .hero-copy h1 {
   margin: 0;
-  font-size: 56px;
-  line-height: 1.05;
+  font-size: 64px;
+  line-height: 1.04;
   font-weight: 800;
   color: var(--pf-heading);
 }
+
+/* Font-cycling hero name */
+.hero-name span {
+  display: inline-block;
+  animation: pf-font-swap .38s ease;
+}
+
+@keyframes pf-font-swap {
+  from { opacity: .2; filter: blur(7px); transform: translateY(5px) scale(.985); }
+  to { opacity: 1; filter: blur(0); transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-name span { animation: none; }
+}
+
+.hero-name .nf-baloo { font-family: 'Baloo 2', sans-serif; font-weight: 800; }
+.hero-name .nf-serif { font-family: 'Playfair Display', serif; font-weight: 700; font-size: .96em; }
+.hero-name .nf-serif-italic { font-family: 'Playfair Display', serif; font-weight: 700; font-style: italic; font-size: .96em; }
+.hero-name .nf-grotesk { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: .94em; letter-spacing: -.02em; }
+.hero-name .nf-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 700; font-size: .78em; letter-spacing: -.04em; }
+.hero-name .nf-hand { font-family: 'Caveat', cursive; font-weight: 700; font-size: 1.14em; line-height: .9; }
+.hero-name .nf-pixel { font-family: 'Press Start 2P', monospace; font-weight: 400; font-size: .46em; line-height: 2.26; }
 
 .hero-role {
   margin: 0;
@@ -245,7 +278,7 @@ main {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 14px;
+  padding: 14px 18px;
   border-bottom: 2px solid var(--pf-code-border);
 }
 
@@ -257,16 +290,16 @@ main {
 .code-card .filename {
   margin-left: 8px;
   font-family: ui-monospace, monospace;
-  font-size: 11.5px;
+  font-size: 13.5px;
   color: #a37f92;
 }
 
 .code-card pre {
   margin: 0;
-  padding: 18px 20px;
+  padding: 28px 30px;
   font-family: ui-monospace, Menlo, monospace;
-  font-size: 12.5px;
-  line-height: 1.75;
+  font-size: 16.5px;
+  line-height: 1.9;
   color: #dcbccb;
   overflow-x: auto;
 }
@@ -274,10 +307,10 @@ main {
 .code-card .statusbar {
   display: flex;
   justify-content: space-between;
-  padding: 7px 14px;
+  padding: 10px 18px;
   border-top: 2px solid var(--pf-code-border);
   font-family: ui-monospace, monospace;
-  font-size: 10px;
+  font-size: 12px;
   color: #a37f92;
 }
 
@@ -288,11 +321,11 @@ main {
 .tok-cmt { color: #7a6070; }
 
 /* Stack marquee */
-.marquee-wrap { display: flex; flex-direction: column; gap: 14px; }
+.marquee-wrap { display: flex; flex-direction: column; gap: 20px; }
 
 .marquee-label {
   font-family: 'Press Start 2P', monospace;
-  font-size: 8px;
+  font-size: 9px;
   color: var(--pf-label);
   letter-spacing: 1px;
 }
@@ -304,7 +337,7 @@ main {
 
 .marquee-track {
   display: flex;
-  gap: 12px;
+  gap: 16px;
   width: max-content;
   animation: pf-marquee 26s linear infinite;
 }
@@ -317,10 +350,10 @@ main {
 .marquee-track span {
   background: var(--pf-surface);
   border: 2px solid var(--pf-border);
-  border-radius: 9px;
-  padding: 9px 16px;
+  border-radius: 12px;
+  padding: 14px 24px;
   font-weight: 700;
-  font-size: 14px;
+  font-size: 17px;
   color: var(--pf-heading);
   white-space: nowrap;
 }
@@ -372,6 +405,17 @@ main {
   grid-template-columns: 1fr 1.2fr;
   gap: 14px;
   align-items: stretch;
+  filter: blur(10px);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: filter 0.7s ease, opacity 0.7s ease, transform 0.7s ease;
+  will-change: filter, opacity, transform;
+}
+
+.social-strips.revealed {
+  filter: blur(0);
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .discord-card {
@@ -452,9 +496,9 @@ main {
 /* ===== About ===== */
 #view-about {
   display: none;
-  grid-template-columns: 280px 1fr;
-  gap: 40px;
-  padding: 16px 0 64px;
+  grid-template-columns: 300px 1fr;
+  gap: 56px;
+  padding: 40px 0 96px;
   align-items: start;
 }
 #view-about.active { display: grid; }
@@ -530,12 +574,12 @@ main {
 .card {
   background: var(--pf-surface);
   border: 3px solid var(--pf-border);
-  border-radius: 16px;
-  padding: 22px 24px;
+  border-radius: 20px;
+  padding: 28px 30px;
   box-shadow: 0 5px 0 var(--pf-shadow);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
 .card-head {
@@ -622,9 +666,9 @@ main {
 #view-contact {
   display: none;
   flex-direction: column;
-  gap: 36px;
-  padding: 24px 0 64px;
-  max-width: 680px;
+  gap: 44px;
+  padding: 48px 0 96px;
+  max-width: 720px;
   margin: 0 auto;
 }
 #view-contact.active { display: flex; }
@@ -717,7 +761,7 @@ footer.site-footer {
 }
 
 @media (max-width: 560px) {
-  main { padding: 74px 16px 0; }
+  main { padding: 80px 20px 0; }
   .hero-copy h1 { font-size: 34px; }
   .contact-head h2 { font-size: 30px; }
   .social-strips { grid-template-columns: 1fr; }
