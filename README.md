@@ -11,7 +11,7 @@ Portfólio pessoal em **React** com estética cute-pixel: rosa, arredondado e co
 
 ---
 
-## ✨ O que tem aqui
+## O que tem aqui
 
 | Seção | O que rola |
 |---|---|
@@ -19,7 +19,7 @@ Portfólio pessoal em **React** com estética cute-pixel: rosa, arredondado e co
 | **Sobre** | Trajetória, função atual, formação, voluntariado e expertise técnica em grupos |
 | **Contato** | Cards clicáveis — e-mail, GitHub, LinkedIn, Instagram e TikTok |
 
-### 🎬 Detalhes que fazem a diferença
+### Detalhes que fazem a diferença
 
 - **Nome com ciclo de tipografias** — o título do hero alterna automaticamente entre 7 fontes (arredondada, serifada, itálica, mono, grotesk, manuscrita e pixel) com micro-transição de blur, sem nunca mudar o texto. Cada fonte tem tamanho calibrado para não causar *layout shift*.
 - **Fundo líquido interativo** — simulação de fluido em WebGL (three.js) que reage ao mouse e "passeia" sozinha quando ninguém interage. Pausa quando a aba fica oculta ou sai da viewport.
@@ -48,7 +48,7 @@ Portfólio pessoal em **React** com estética cute-pixel: rosa, arredondado e co
 - [Press Start 2P](https://fonts.google.com/specimen/Press+Start+2P) — labels e botões (pixel, retrô)
 - Playfair Display, Space Grotesk, JetBrains Mono e Caveat — participações especiais no ciclo do nome ✨
 
-## 🚀 Rodando local
+## Rodando local
 
 ```bash
 npm install
@@ -79,13 +79,13 @@ portfolio-yas/
             └── Contact.jsx     # cards de contato
 ```
 
-## 📬 Contato
+## Contato
 
 - 💌 [inturnyasmin@gmail.com](mailto:inturnyasmin@gmail.com)
-- 🐙 GitHub: [@yasmini-mp3](https://github.com/yasmin-inturn)
-- 💼 LinkedIn: [Yasmin Inturn](https://www.linkedin.com/in/yasmin-inturn-894279315/)
-- 📸 Instagram: [@yas.inturn](https://instagram.com/yas.inturn)
-- 🎵 TikTok: [@yas.int](https://www.tiktok.com/@yas.int)
+- GitHub: [@yasmini-mp3](https://github.com/yasmin-inturn)
+- LinkedIn: [Yasmin Inturn](https://www.linkedin.com/in/yasmin-inturn-894279315/)
+- Instagram: [@yas.inturn](https://instagram.com/yas.inturn)
+- TikTok: [@yas.int](https://www.tiktok.com/@yas.int)
 
 ---
 
