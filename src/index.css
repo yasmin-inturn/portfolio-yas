@@ -38,14 +38,6 @@ html[data-pf-theme="dark"] {
 
 * { box-sizing: border-box; }
 
-@keyframes view-in {
-  from { opacity: 0; transform: translateY(14px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-.view-enter {
-  animation: view-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
 
 html, body { margin: 0; padding: 0; }
 
@@ -205,7 +197,7 @@ main {
   font-size: 15.5px;
   line-height: 1.6;
   font-weight: 600;
-  color: var(--pf-muted);
+  color: var(--pf-text);
   max-width: 460px;
   text-wrap: pretty;
 }
@@ -336,14 +328,14 @@ main {
 /* Content creator strip */
 .creator-strip {
   display: flex;
-  align-items: center;
-  gap: 20px;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
   background: var(--pf-surface);
   border: 3px solid var(--pf-border);
   border-radius: 16px;
   padding: 20px 24px;
   box-shadow: 0 5px 0 var(--pf-shadow);
-  flex-wrap: wrap;
 }
 
 .creator-copy {
@@ -373,6 +365,89 @@ main {
   padding: 9px 14px;
 }
 .creator-links a:hover { filter: brightness(1.05); }
+
+/* ===== Social strips (creator + discord) ===== */
+.social-strips {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 14px;
+  align-items: stretch;
+}
+
+.discord-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--pf-surface);
+  border: 3px solid var(--pf-border);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 5px 0 var(--pf-shadow);
+  text-decoration: none;
+  transition: transform .15s, box-shadow .15s;
+}
+
+.discord-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 0 var(--pf-shadow);
+}
+
+.discord-banner {
+  width: 100%;
+  display: block;
+  height: 118px;
+  object-fit: cover;
+  object-position: center center;
+}
+
+.discord-card-foot {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  flex-wrap: wrap;
+}
+
+.discord-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+  min-width: 140px;
+}
+
+.discord-kicker {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  color: #5865F2;
+}
+
+.discord-name {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--pf-heading);
+}
+
+.discord-desc {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--pf-muted);
+}
+
+.discord-cta-btn {
+  font-weight: 800;
+  font-size: 13px;
+  color: #5865F2;
+  background: rgba(88, 101, 242, .1);
+  border: 2px solid rgba(88, 101, 242, .25);
+  border-radius: 9px;
+  padding: 9px 14px;
+  white-space: nowrap;
+  transition: background .15s;
+}
+
+.discord-card:hover .discord-cta-btn {
+  background: rgba(88, 101, 242, .18);
+}
 
 /* ===== About ===== */
 #view-about {
@@ -615,6 +690,21 @@ footer.site-footer {
 }
 
 /* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .top-nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    left: 1em;
+    right: 1em;
+  }
+
+  .top-nav > div:first-child {
+    display: none;
+  }
+}
+
 @media (max-width: 860px) {
   .hero-grid { grid-template-columns: 1fr; }
   #view-about.active { grid-template-columns: 1fr; }
@@ -627,11 +717,8 @@ footer.site-footer {
 }
 
 @media (max-width: 560px) {
-  .header-inner { padding: 12px 16px; gap: 10px; }
-  .brand .name { font-size: 15px; }
-  nav.site-nav { gap: 2px; }
-  nav.site-nav button { padding: 7px 10px; font-size: 12.5px; }
-  main { padding: 0 16px; }
+  main { padding: 74px 16px 0; }
   .hero-copy h1 { font-size: 34px; }
   .contact-head h2 { font-size: 30px; }
+  .social-strips { grid-template-columns: 1fr; }
 }

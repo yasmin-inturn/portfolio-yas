@@ -10,7 +10,7 @@ export default function About({ t }) {
       <aside className="about-aside">
         <div className="profile-photo-frame">
           {!photoError ? (
-            <img src="/assets/images/pfp-yas.jpg" alt="Yasmin Inturn" onError={() => setPhotoError(true)} />
+            <img src="/assets/images/pfp-yas.jpeg" alt="Yasmin Inturn" onError={() => setPhotoError(true)} />
           ) : (
             <div className="initials">YI</div>
           )}

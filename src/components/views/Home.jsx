@@ -53,15 +53,38 @@ export default function Home({ t, setView }) {
         </div>
       </div>
 
-      <div className="creator-strip">
-        <div className="creator-copy">
-          <div className="creator-kicker">★ <span>{t.creatorKicker}</span></div>
-          <div className="creator-desc">{t.creatorDesc}</div>
+      <div className="social-strips">
+        <div className="creator-strip">
+          <div className="creator-copy">
+            <div className="creator-kicker">★ <span>{t.creatorKicker}</span></div>
+            <div className="creator-desc">{t.creatorDesc}</div>
+          </div>
+          <div className="creator-links">
+            <a href="https://www.instagram.com/yas.inturn" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://www.tiktok.com/@yas.int" target="_blank" rel="noopener">TikTok</a>
+          </div>
         </div>
-        <div className="creator-links">
-          <a href="https://www.instagram.com/yas.inturn" target="_blank" rel="noopener">Instagram</a>
-          <a href="https://www.tiktok.com/@yas.int" target="_blank" rel="noopener">TikTok</a>
-        </div>
+
+        <a
+          href="https://discord.gg/programador"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="discord-card"
+        >
+          <img
+            src="/assets/images/banner-dev-comunity.png"
+            alt="Servidor dos Programadores"
+            className="discord-banner"
+          />
+          <div className="discord-card-foot">
+            <div className="discord-copy">
+              <div className="discord-kicker">♦ {t.discordKicker}</div>
+              <div className="discord-name">{t.discordName}</div>
+              <div className="discord-desc">{t.discordDesc}</div>
+            </div>
+            <span className="discord-cta-btn">{t.discordCta} →</span>
+          </div>
+        </a>
       </div>
     </section>
   )
