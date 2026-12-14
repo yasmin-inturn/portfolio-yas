@@ -683,19 +683,7 @@ main {
   border-color: var(--pf-accent-dark);
 }
 
-.skill-group-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 10px;
-}
 .skill-group .name { font-size: 13px; font-weight: 800; color: var(--pf-heading); }
-.skill-group .count {
-  font-family: 'Press Start 2P', monospace;
-  font-size: 8px;
-  color: var(--pf-muted);
-  opacity: .8;
-}
 .skill-group .items { display: flex; gap: 7px; flex-wrap: wrap; }
 .skill-group .items span {
   position: relative;

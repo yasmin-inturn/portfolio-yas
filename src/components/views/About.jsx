@@ -136,10 +136,7 @@ export default function About({ t }) {
           <div className="skills-grid">
             {t.skillGroups.map((g, i) => (
               <div key={i} className="skill-group">
-                <div className="skill-group-head">
-                  <div className="name">{g.name}</div>
-                  <div className="count">{String(g.items.length).padStart(2, '0')}</div>
-                </div>
+                <div className="name">{g.name}</div>
                 <div className="items">
                   {g.items.map((it, j) => <span key={j}>{it}</span>)}
                 </div>
