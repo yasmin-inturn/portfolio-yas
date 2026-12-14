@@ -588,6 +588,13 @@ main {
   display: flex;
   flex-direction: column;
   gap: 14px;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 9px 0 var(--pf-shadow);
+  border-color: var(--pf-accent-dark);
 }
 
 .card-head {
@@ -648,18 +655,50 @@ main {
 }
 
 .skill-group {
+  position: relative;
   background: var(--pf-surface);
   border: 2px solid var(--pf-border-soft);
   border-radius: 13px;
-  padding: 16px 18px;
+  padding: 18px 18px 16px;
   display: flex;
   flex-direction: column;
   gap: 10px;
+  overflow: hidden;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.skill-group::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: var(--pf-accent-dark);
+}
+.skill-group:nth-of-type(4n+2)::before { background: var(--pf-heading); }
+.skill-group:nth-of-type(4n+3)::before { background: var(--pf-label); }
+.skill-group:nth-of-type(4n+4)::before { background: var(--pf-accent); }
+
+.skill-group:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 0 var(--pf-shadow);
+  border-color: var(--pf-accent-dark);
 }
 
+.skill-group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
 .skill-group .name { font-size: 13px; font-weight: 800; color: var(--pf-heading); }
+.skill-group .count {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  color: var(--pf-muted);
+  opacity: .8;
+}
 .skill-group .items { display: flex; gap: 7px; flex-wrap: wrap; }
 .skill-group .items span {
+  position: relative;
   font-family: ui-monospace, monospace;
   font-size: 12px;
   font-weight: 600;
@@ -667,7 +706,21 @@ main {
   background: var(--pf-surface2);
   border: 1.5px solid var(--pf-border-soft);
   border-radius: 6px;
-  padding: 3px 9px;
+  padding: 3px 9px 3px 16px;
+  transition: border-color .15s ease, color .15s ease;
+}
+.skill-group .items span::before {
+  content: '▸';
+  position: absolute;
+  left: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 8px;
+  color: var(--pf-accent-dark);
+}
+.skill-group .items span:hover {
+  border-color: var(--pf-accent-dark);
+  color: var(--pf-heading);
 }
 
 /* ===== Contact ===== */
