@@ -2,15 +2,15 @@ import { useEffect, useRef, useState } from 'react'
 
 const NAME_FONTS = ['nf-baloo', 'nf-serif', 'nf-mono', 'nf-grotesk', 'nf-hand', 'nf-serif-italic', 'nf-pixel']
 
-const STACK_ITEMS = ['AdvPL', 'SQL', 'Python', 'TOTVS Protheus', 'Node.js', 'Selenium', 'Git · GitHub', 'APIs', 'CNAB', 'TypeScript', 'React', 'PostgreSQL', 'Docker', 'GitLab CI/CD']
+const STACK_ITEMS = ['Node.js', 'React', 'TypeScript', 'PostgreSQL', 'Python', 'SQL', 'APIs', 'Docker', 'GitLab CI/CD', 'Git · GitHub', 'Selenium', 'CNAB', 'AdvPL']
 const MARQUEE_ITEMS = [...STACK_ITEMS, ...STACK_ITEMS]
 
 function buildCodeHtml(comment) {
   return `<span class="tok-kw">const</span> <span class="tok-prop">yasmin</span> = {
   <span class="tok-key">role</span>: <span class="tok-str">"Back-end Developer"</span>,
   <span class="tok-key">status</span>: <span class="tok-str">"Open to work"</span>,
-  <span class="tok-key">stack</span>: [<span class="tok-str">"AdvPL"</span>, <span class="tok-str">"SQL"</span>, <span class="tok-str">"Python"</span>],
-  <span class="tok-key">focus</span>: <span class="tok-str">"ERP • Cloud • Automation"</span>,
+  <span class="tok-key">stack</span>: [<span class="tok-str">"Node.js"</span>, <span class="tok-str">"PostgreSQL"</span>, <span class="tok-str">"React"</span>],
+  <span class="tok-key">focus</span>: <span class="tok-str">"Back-end • APIs • CI/CD"</span>,
   <span class="tok-key">studying</span>: <span class="tok-str">"Internet Systems @ UNIVALI"</span>,
   <span class="tok-key">contact</span>: <span class="tok-str">"inturnyasmin@gmail.com"</span>,
 }; <span class="tok-cmt">// ${comment}</span>`

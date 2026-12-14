@@ -15,6 +15,11 @@
   --pf-navpill: #fdeef5;
   --pf-code-bg: #2e1f29;
   --pf-code-border: #4a3340;
+  --pf-scan-bg: #4a3244;
+  --pf-scan-bg2: #2c1b28;
+  --pf-scan-border: #6b4a5c;
+  --pf-scan-outline: #c98aa0;
+  --pf-scan-filename: #b98a9e;
 }
 
 html[data-pf-theme="dark"] {
@@ -32,6 +37,11 @@ html[data-pf-theme="dark"] {
   --pf-navpill: #3a2833;
   --pf-code-bg: #1d121a;
   --pf-code-border: #4d3542;
+  --pf-scan-bg: #2e1f29;
+  --pf-scan-bg2: #1d121a;
+  --pf-scan-border: #4d3542;
+  --pf-scan-outline: #6c4c5c;
+  --pf-scan-filename: #a98ea0;
 }
 
 * { box-sizing: border-box; }

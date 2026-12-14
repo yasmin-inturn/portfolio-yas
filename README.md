@@ -89,4 +89,4 @@ portfolio-yas/
 
 ---
 
-Feito com 🩷 (e AdvPL no coração) por Yasmin.
+Feito por Yasmin Inturn.
