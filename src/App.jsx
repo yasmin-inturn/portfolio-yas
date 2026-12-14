@@ -1,11 +1,12 @@
-import { useState, useEffect, useLayoutEffect, useRef } from 'react'
+import { useState, useEffect, useLayoutEffect, useRef, lazy, Suspense } from 'react'
 import { gsap } from 'gsap'
 import PillNav from './components/PillNav'
-import Home from './components/views/Home'
-import About from './components/views/About'
-import Contact from './components/views/Contact'
-import LiquidEther from './components/LiquidEther'
 import { T } from './i18n'
+
+const Home = lazy(() => import('./components/views/Home'))
+const About = lazy(() => import('./components/views/About'))
+const Contact = lazy(() => import('./components/views/Contact'))
+const LiquidEther = lazy(() => import('./components/LiquidEther'))
 
 function canRunLiquidBg() {
   try {
@@ -112,20 +113,22 @@ export default function App() {
     <>
       {isDesktop && liquidOk && (
         <div className="liquid-global-bg">
-          <LiquidEther
-            colors={['#b04f80', '#d97aa6', '#f3a6c8', '#fdeef5']}
-            mouseForce={20}
-            cursorSize={100}
-            resolution={0.5}
-            autoDemo={true}
-            autoSpeed={0.55}
-            autoIntensity={2.2}
-            takeoverDuration={0.25}
-            autoResumeDelay={3000}
-            autoRampDuration={0.6}
-            isBounce={false}
-            isViscous={false}
-          />
+          <Suspense fallback={null}>
+            <LiquidEther
+              colors={['#b04f80', '#d97aa6', '#f3a6c8', '#fdeef5']}
+              mouseForce={20}
+              cursorSize={100}
+              resolution={0.5}
+              autoDemo={true}
+              autoSpeed={0.55}
+              autoIntensity={2.2}
+              takeoverDuration={0.25}
+              autoResumeDelay={3000}
+              autoRampDuration={0.6}
+              isBounce={false}
+              isViscous={false}
+            />
+          </Suspense>
         </div>
       )}
       <div className="app-content">
@@ -152,9 +155,11 @@ export default function App() {
         </div>
         <main>
           <div ref={viewRef}>
-            {view === 'home' && <Home t={t} setView={setView} />}
-            {view === 'about' && <About t={t} />}
-            {view === 'contact' && <Contact t={t} />}
+            <Suspense fallback={null}>
+              {view === 'home' && <Home t={t} setView={setView} />}
+              {view === 'about' && <About t={t} />}
+              {view === 'contact' && <Contact t={t} />}
+            </Suspense>
           </div>
         </main>
       </div>
