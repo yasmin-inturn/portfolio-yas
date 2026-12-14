@@ -1,6 +1,8 @@
 import { useState } from 'react'
+import { CyberScanCover } from '../ProjectCover'
 
 const LRX_TAGS = ['ADVPL', 'SQL', 'TOTVS Protheus', 'TDS VSCode', 'CNAB', 'Git']
+const LITE_TAGS = ['Node.js', 'PostgreSQL', 'React', 'TypeScript', 'Vite', 'Tailwind CSS', 'GitLab CI/CD', 'Docker']
 
 export default function About({ t }) {
   const [photoError, setPhotoError] = useState(false)
@@ -10,7 +12,7 @@ export default function About({ t }) {
       <aside className="about-aside">
         <div className="profile-photo-frame">
           {!photoError ? (
-            <img src="/assets/images/pfp-yas.jpeg" alt="Yasmin Inturn" onError={() => setPhotoError(true)} />
+            <img src="/assets/images/pfp-yas.jpeg" alt="Yasmin Inturn" loading="lazy" decoding="async" onError={() => setPhotoError(true)} />
           ) : (
             <div className="initials">YI</div>
           )}
@@ -21,8 +23,8 @@ export default function About({ t }) {
           <div className="about-location">✦ Itajaí, Santa Catarina — Brasil</div>
         </div>
         <div className="about-links">
-          <a href="https://github.com/yasmini-mp3" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://www.linkedin.com/in/yasmin-inturn-894279315/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/yasmin-inturn" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://linkedin.com/in/yasmin-inturn" target="_blank" rel="noopener">LinkedIn</a>
           <a href="mailto:inturnyasmin@gmail.com">Email</a>
         </div>
         <div className="about-langs">{t.languages}</div>
@@ -37,6 +39,24 @@ export default function About({ t }) {
 
         <div className="block">
           <div className="block-label">★ <span>{t.currentLabel}</span></div>
+          <div className="card">
+            <div className="card-head">
+              <div className="card-title">LITE / Univali</div>
+              <div className="card-sub">{t.liteRole}</div>
+              <div className="card-period">{t.litePeriod}</div>
+            </div>
+            <div className="card-location">{t.liteLocation}</div>
+            <ul>
+              {t.liteBullets.map((b, i) => <li key={i}>{b}</li>)}
+            </ul>
+            <div className="tag-row">
+              {LITE_TAGS.map(tag => <span key={tag}>{tag}</span>)}
+            </div>
+          </div>
+        </div>
+
+        <div className="block">
+          <div className="block-label">◆ <span>{t.prevLabel}</span></div>
           <div className="card">
             <div className="card-head">
               <div className="card-title">LRX TECH</div>
@@ -54,7 +74,28 @@ export default function About({ t }) {
         </div>
 
         <div className="block">
-          <div className="block-label">✦ <span>{t.eduLabel}</span></div>
+          <div className="block-label">✦ <span>{t.projectsLabel}</span></div>
+          {t.projects.map((p, i) => (
+            <div className={`card${p.id === 'cyber-scanning' ? ' project-cover-wrap' : ''}`} key={i}>
+              {p.id === 'cyber-scanning' && <CyberScanCover />}
+              <div className="card-head">
+                <div className="card-title sm">{p.title}{p.status ? ` ${p.status}` : ''}</div>
+              </div>
+              <p>{p.desc}</p>
+              <div className="tag-row">
+                {p.tags.map(tag => <span key={tag}>{tag}</span>)}
+              </div>
+              {p.link && (
+                <a className="cta" href={p.link} target="_blank" rel="noopener">
+                  {t.repoLabel} →
+                </a>
+              )}
+            </div>
+          ))}
+        </div>
+
+        <div className="block">
+          <div className="block-label">✎ <span>{t.eduLabel}</span></div>
           <div className="card">
             <div className="card-head">
               <div className="card-title sm">Universidade do Vale do Itajaí — UNIVALI</div>
@@ -78,6 +119,15 @@ export default function About({ t }) {
             <a className="cta" href="https://discord.gg/programador" target="_blank" rel="noopener">
               {t.volCta} →
             </a>
+          </div>
+        </div>
+
+        <div className="block">
+          <div className="block-label">⚑ <span>{t.extraLabel}</span></div>
+          <div className="card">
+            <ul>
+              {t.extraBullets.map((b, i) => <li key={i}>{b}</li>)}
+            </ul>
           </div>
         </div>
 

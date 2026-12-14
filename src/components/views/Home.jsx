@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 
 const NAME_FONTS = ['nf-baloo', 'nf-serif', 'nf-mono', 'nf-grotesk', 'nf-hand', 'nf-serif-italic', 'nf-pixel']
 
-const STACK_ITEMS = ['AdvPL', 'SQL', 'Python', 'TOTVS Protheus', 'Node.js', 'Selenium', 'Git · GitHub', 'APIs', 'CNAB']
+const STACK_ITEMS = ['AdvPL', 'SQL', 'Python', 'TOTVS Protheus', 'Node.js', 'Selenium', 'Git · GitHub', 'APIs', 'CNAB', 'TypeScript', 'React', 'PostgreSQL', 'Docker', 'GitLab CI/CD']
 const MARQUEE_ITEMS = [...STACK_ITEMS, ...STACK_ITEMS]
 
 function buildCodeHtml(comment) {
@@ -113,6 +113,8 @@ export default function Home({ t, setView }) {
             src="/assets/images/banner-dev-comunity.png"
             alt="Servidor dos Programadores"
             className="discord-banner"
+            loading="lazy"
+            decoding="async"
           />
           <div className="discord-card-foot">
             <div className="discord-copy">
