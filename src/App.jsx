@@ -156,7 +156,7 @@ export default function App() {
         <main>
           <div ref={viewRef}>
             <Suspense fallback={null}>
-              {view === 'home' && <Home t={t} setView={setView} />}
+              {view === 'home' && <Home t={t} setView={setView} lang={lang} />}
               {view === 'about' && <About t={t} />}
               {view === 'contact' && <Contact t={t} />}
             </Suspense>

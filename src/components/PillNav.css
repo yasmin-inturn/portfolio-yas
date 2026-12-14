@@ -80,8 +80,8 @@
   justify-content: center;
   height: 100%;
   padding: 0 var(--pill-pad-x);
-  background: var(--pf-accent-dark, #d97aa6);
-  color: var(--pf-surface, #fff7fb);
+  background: var(--pf-surface, #fff7fb);
+  color: var(--pf-heading, #b04f80);
   text-decoration: none;
   border-radius: 9999px;
   box-sizing: border-box;
@@ -144,8 +144,8 @@ html[data-pf-theme="dark"] .pill .pill-label-hover {
 }
 
 .pill.is-active {
-  background: var(--pf-surface, #fff7fb);
-  color: var(--pf-heading, #b04f80);
+  background: var(--pf-accent-dark, #d97aa6);
+  color: var(--pf-surface, #fff7fb);
 }
 
 html[data-pf-theme="dark"] .pill {

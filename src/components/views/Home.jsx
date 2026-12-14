@@ -16,9 +16,15 @@ function buildCodeHtml(comment) {
 }; <span class="tok-cmt">// ${comment}</span>`
 }
 
-export default function Home({ t, setView }) {
+const CV_FILES = {
+  pt: '/assets/cv/yasmin-inturn-cv-pt.pdf',
+  en: '/assets/cv/yasmin-inturn-cv-en.pdf',
+}
+
+export default function Home({ t, setView, lang }) {
   const stripsRef = useRef(null)
   const [fontIdx, setFontIdx] = useState(0)
+  const cvHref = CV_FILES[lang] || CV_FILES.pt
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -60,7 +66,7 @@ export default function Home({ t, setView }) {
             <p className="hero-desc">{t.heroDesc}</p>
             <div className="hero-cta">
               <button className="btn-primary" onClick={() => setView('about')}>{t.heroCta1}</button>
-              <button className="btn-secondary" onClick={() => setView('contact')}>{t.heroCta2}</button>
+              <a className="btn-secondary" href={cvHref} download>{t.heroCta2}</a>
             </div>
           </div>
 
