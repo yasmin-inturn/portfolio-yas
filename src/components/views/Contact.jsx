@@ -15,7 +15,7 @@ export default function Contact({ t }) {
           <span className="label">GITHUB</span>
           <span className="value">yasmin-inturn</span>
         </a>
-        <a className="contact-card" href="https://linkedin.com/in/yasmin-inturn" target="_blank" rel="noopener">
+        <a className="contact-card" href="https://www.linkedin.com/in/yasmin-inturn-894279315/" target="_blank" rel="noopener">
           <span className="label">LINKEDIN</span>
           <span className="value">yasmin-inturn</span>
         </a>
