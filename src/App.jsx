@@ -1,12 +1,18 @@
 import { useState, useEffect, useLayoutEffect, useRef, lazy, Suspense } from 'react'
 import { gsap } from 'gsap'
-import PillNav from './components/PillNav'
+import Header from './components/Header'
+import Footer from './components/Footer'
 import { T } from './i18n'
+import { viewFromHash } from './links'
 
 const Home = lazy(() => import('./components/views/Home'))
 const About = lazy(() => import('./components/views/About'))
+const Projects = lazy(() => import('./components/views/Projects'))
 const Contact = lazy(() => import('./components/views/Contact'))
 const LiquidEther = lazy(() => import('./components/LiquidEther'))
+
+// Fora do componente: uma lista nova a cada render reiniciaria a simulação.
+const FLUID_COLORS = ['#d63c83', '#f062a4', '#ff9cc8', '#ffd3e8']
 
 function canRunLiquidBg() {
   try {
@@ -31,7 +37,7 @@ function safeSet(key, value) {
 }
 
 export default function App() {
-  const [view, setViewState] = useState('home')
+  const [view, setView] = useState(() => viewFromHash(window.location.hash))
   const viewRef = useRef(null)
   const isFirstRender = useRef(true)
   const [theme, setTheme] = useState(() => safeGet('yi-theme', 'light'))
@@ -46,34 +52,23 @@ export default function App() {
     return () => mq.removeEventListener('change', handler)
   }, [])
 
-  function setView(v) {
-    if (v === view) return
-
-    const el = viewRef.current
-    gsap.killTweensOf(el)
-
-    gsap.to(el, {
-      opacity: 0,
-      y: -10,
-      duration: 0.16,
-      ease: 'power2.in',
-      onComplete: () => {
-        window.scrollTo({ top: 0, behavior: 'instant' })
-        setViewState(v)
-      }
-    })
-  }
+  useEffect(() => {
+    const onHashChange = () => setView(viewFromHash(window.location.hash))
+    window.addEventListener('hashchange', onHashChange)
+    return () => window.removeEventListener('hashchange', onHashChange)
+  }, [])
 
   useLayoutEffect(() => {
     if (isFirstRender.current) {
       isFirstRender.current = false
       return
     }
+    window.scrollTo({ top: 0, behavior: 'instant' })
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const el = viewRef.current
-    gsap.killTweensOf(el)
     const tween = gsap.fromTo(el,
-      { opacity: 0, y: 14 },
-      { opacity: 1, y: 0, duration: 0.32, ease: 'power3.out', clearProps: 'all' }
+      { opacity: 0, y: 8 },
+      { opacity: 1, y: 0, duration: 0.28, ease: 'power3.out', clearProps: 'all' }
     )
     return () => {
       tween.kill()
@@ -103,24 +98,23 @@ export default function App() {
 
   const t = T[lang]
 
-  const navItems = [
-    { label: t.navHome, view: 'home' },
-    { label: t.navAbout, view: 'about' },
-    { label: t.navContact, view: 'contact' },
-  ]
+  useEffect(() => {
+    const page = { about: t.navAbout, projects: t.navProjects, contact: t.navContact }[view]
+    document.title = page ? `${page} | Yasmin Inturn` : `Yasmin Inturn | ${t.aboutSubtitle}`
+  }, [view, t])
 
   return (
     <>
-      {isDesktop && liquidOk && (
+      {view === 'home' && isDesktop && liquidOk && (
         <div className="liquid-global-bg">
           <Suspense fallback={null}>
             <LiquidEther
-              colors={['#b04f80', '#d97aa6', '#f3a6c8', '#fdeef5']}
+              colors={FLUID_COLORS}
               mouseForce={20}
               cursorSize={100}
               resolution={0.5}
               autoDemo={true}
-              autoSpeed={0.55}
+              autoSpeed={0.5}
               autoIntensity={2.2}
               takeoverDuration={0.25}
               autoResumeDelay={3000}
@@ -132,36 +126,18 @@ export default function App() {
         </div>
       )}
       <div className="app-content">
-        <div className="top-nav">
-          <div />
-          <PillNav
-            items={navItems}
-            activeView={view}
-            onNavigate={setView}
-            baseColor="var(--pf-surface)"
-            pillColor="var(--pf-heading)"
-            pillTextColor="var(--pf-bg)"
-            hoveredPillTextColor="var(--pf-heading)"
-            ease="power2.out"
-          />
-          <div className="top-nav-actions">
-            <button id="lang-toggle" className="pill-btn" title="Português / English" onClick={toggleLang}>
-              {lang === 'pt' ? 'EN' : 'PT'}
-            </button>
-            <button id="theme-toggle" className="pill-btn" title="Light / Dark" onClick={toggleTheme}>
-              {theme === 'light' ? '☾' : '☀'}
-            </button>
-          </div>
-        </div>
+        <Header t={t} view={view} lang={lang} theme={theme} toggleLang={toggleLang} toggleTheme={toggleTheme} />
         <main>
           <div ref={viewRef}>
             <Suspense fallback={null}>
-              {view === 'home' && <Home t={t} setView={setView} lang={lang} />}
+              {view === 'home' && <Home t={t} lang={lang} />}
               {view === 'about' && <About t={t} />}
+              {view === 'projects' && <Projects t={t} />}
               {view === 'contact' && <Contact t={t} />}
             </Suspense>
           </div>
         </main>
+        <Footer t={t} />
       </div>
     </>
   )

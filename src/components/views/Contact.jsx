@@ -1,33 +1,34 @@
+import AnimatedTitle from '../AnimatedTitle'
+import Icon from '../Icon'
+import { LINKS } from '../../links'
+
+const CHANNELS = [
+  { icon: 'linkedin', name: 'LinkedIn', value: 'Yasmin Inturn', href: LINKS.linkedin },
+  { icon: 'github', name: 'GitHub', value: 'yasmin-inturn', href: LINKS.github },
+  { icon: 'instagram', name: 'Instagram', value: '@yas.inturn', href: LINKS.instagram },
+  { icon: 'tiktok', name: 'TikTok', value: '@yas.int', href: LINKS.tiktok },
+]
+
 export default function Contact({ t }) {
   return (
-    <section id="view-contact" className="view active">
-      <div className="contact-head">
-        <div className="contact-kicker">✉ <span>{t.contactKicker}</span></div>
-        <h2>{t.contactTitle}</h2>
-        <p className="contact-desc">{t.contactDesc}</p>
-      </div>
-      <div className="contact-grid">
-        <a className="contact-card" href="mailto:inturnyasmin@gmail.com">
-          <span className="label">EMAIL</span>
-          <span className="value">inturnyasmin@gmail.com</span>
-        </a>
-        <a className="contact-card" href="https://github.com/yasmin-inturn" target="_blank" rel="noopener">
-          <span className="label">GITHUB</span>
-          <span className="value">yasmin-inturn</span>
-        </a>
-        <a className="contact-card" href="https://www.linkedin.com/in/yasmin-inturn-894279315/" target="_blank" rel="noopener">
-          <span className="label">LINKEDIN</span>
-          <span className="value">yasmin-inturn</span>
-        </a>
-        <a className="contact-card" href="https://www.instagram.com/yas.inturn" target="_blank" rel="noopener">
-          <span className="label">INSTAGRAM</span>
-          <span className="value">@yas.inturn</span>
-        </a>
-        <a className="contact-card wide" href="https://www.tiktok.com/@yas.int" target="_blank" rel="noopener">
-          <span className="label">TIKTOK</span>
-          <span className="value">@yas.int</span>
-        </a>
-      </div>
+    <section className="page contact">
+      <header className="page-head">
+        <AnimatedTitle>{t.contactTitle}</AnimatedTitle>
+        <p>{t.contactDesc}</p>
+        <a className="contact-email" href={`mailto:${LINKS.email}`}>{LINKS.email}</a>
+      </header>
+      <ul className="channels">
+        {CHANNELS.map(c => (
+          <li key={c.name}>
+            <a href={c.href} target="_blank" rel="noopener">
+              <Icon name={c.icon} size={20} />
+              <span className="channel-name">{c.name}</span>
+              <span className="channel-value">{c.value}</span>
+              <Icon name="external" size={18} />
+            </a>
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }

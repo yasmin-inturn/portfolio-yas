@@ -1,149 +1,103 @@
-import { useState } from 'react'
-import { CyberScanCover } from '../ProjectCover'
+import AnimatedTitle from '../AnimatedTitle'
+import Icon from '../Icon'
+import Reveal from '../Reveal'
+import SectionIndex from '../SectionIndex'
+import SkillGroup from '../SkillGroup'
+import { LINKS } from '../../links'
 
-const LRX_TAGS = ['ADVPL', 'SQL', 'TOTVS Protheus', 'TDS VSCode', 'CNAB', 'Git']
 const LITE_TAGS = ['Node.js', 'PostgreSQL', 'React', 'TypeScript', 'Vite', 'Tailwind CSS', 'GitLab CI/CD', 'Docker']
+const LRX_TAGS = ['SQL', 'ADVPL', 'TOTVS Protheus', 'TDS VSCode', 'CNAB', 'Git']
+
+const UNIVALI_LOGO = '/assets/images/logo-univali.jpg'
+const LRX_LOGO = '/assets/images/logo-lrx-tech.png'
+
+// Mesma ordem de skillGroups no i18n.
+const GROUP_ICONS = ['server', 'layout', 'code', 'database', 'deploy', 'eye', 'plug', 'tool', 'sparkle']
+
+function Entry({ logo, icon, title, subtitle, period, location, bullets, tags, children }) {
+  return (
+    <Reveal className="entry">
+      <div className={`entry-badge${icon ? ` badge-${icon}` : ''}`}>
+        {logo ? <img src={logo} alt="" width="52" height="52" /> : <Icon name={icon} size={26} />}
+      </div>
+      <div className="entry-body">
+        <div className="entry-head">
+          <h3>{title}</h3>
+          {period && <span className="entry-period">{period}</span>}
+        </div>
+        {subtitle && <div className="entry-sub">{subtitle}{location && <span> · {location}</span>}</div>}
+        {children}
+        {bullets && <ul className="bullets">{bullets.map(b => <li key={b}>{b}</li>)}</ul>}
+        {tags && <div className="tags">{tags.map(tag => <span key={tag}>{tag}</span>)}</div>}
+      </div>
+    </Reveal>
+  )
+}
 
 export default function About({ t }) {
-  const [photoError, setPhotoError] = useState(false)
+  const sections = [
+    { id: 'experience', icon: 'briefcase', label: t.experienceLabel },
+    { id: 'skills', icon: 'code', label: t.skillsLabel },
+    { id: 'education', icon: 'cap', label: t.eduLabel },
+    { id: 'community', icon: 'people', label: t.communityTitle },
+  ]
 
   return (
-    <section id="view-about" className="view active">
+    <section className="page about">
       <aside className="about-aside">
-        <div className="profile-photo-frame">
-          {!photoError ? (
-            <img src="/assets/images/pfp-yas.jpeg" alt="Yasmin Inturn" loading="lazy" decoding="async" onError={() => setPhotoError(true)} />
-          ) : (
-            <div className="initials">YI</div>
-          )}
+        <img src="/assets/images/pfp-yas.jpeg" alt="Yasmin Inturn" width="176" height="176" decoding="async" />
+        <div className="about-facts">
+          <span><Icon name="pin" size={16} /> Itajaí, SC</span>
+          <span>{t.languages}</span>
         </div>
-        <div className="about-id">
-          <div className="about-name">Yasmin Inturn</div>
-          <div className="about-subtitle">{t.aboutSubtitle}</div>
-          <div className="about-location">✦ Itajaí, Santa Catarina — Brasil</div>
-        </div>
-        <div className="about-links">
-          <a href="https://github.com/yasmin-inturn" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://linkedin.com/in/yasmin-inturn" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="mailto:inturnyasmin@gmail.com">Email</a>
-        </div>
-        <div className="about-langs">{t.languages}</div>
+        <SectionIndex sections={sections} label={t.onThisPage} />
       </aside>
 
       <div className="about-main">
-        <div className="block">
-          <div className="block-label">✦ <span>{t.introLabel}</span></div>
-          <p className="intro-1">{t.intro1}</p>
-          <p className="intro-2">{t.intro2}</p>
-        </div>
-
-        <div className="block">
-          <div className="block-label">★ <span>{t.currentLabel}</span></div>
-          <div className="card">
-            <div className="card-head">
-              <div className="card-title">LITE / Univali</div>
-              <div className="card-sub">{t.liteRole}</div>
-              <div className="card-period">{t.litePeriod}</div>
-            </div>
-            <div className="card-location">{t.liteLocation}</div>
-            <ul>
-              {t.liteBullets.map((b, i) => <li key={i}>{b}</li>)}
-            </ul>
-            <div className="tag-row">
-              {LITE_TAGS.map(tag => <span key={tag}>{tag}</span>)}
-            </div>
+        <header>
+          <AnimatedTitle>Yasmin Inturn</AnimatedTitle>
+          <p className="about-role">{t.aboutSubtitle}</p>
+          <div className="about-links">
+            <a className="btn" href={LINKS.github} target="_blank" rel="noopener"><Icon name="github" size={16} /> GitHub</a>
+            <a className="btn" href={LINKS.linkedin} target="_blank" rel="noopener"><Icon name="linkedin" size={15} /> LinkedIn</a>
+            <a className="btn" href={`mailto:${LINKS.email}`}><Icon name="mail" size={16} /> Email</a>
           </div>
-        </div>
+          <p>{t.intro1}</p>
+          <p>{t.intro2}</p>
+        </header>
 
-        <div className="block">
-          <div className="block-label">◆ <span>{t.prevLabel}</span></div>
-          <div className="card">
-            <div className="card-head">
-              <div className="card-title">LRX TECH</div>
-              <div className="card-sub">{t.lrxRole} · Freelance</div>
-              <div className="card-period">{t.lrxPeriod}</div>
-            </div>
-            <div className="card-location">Itajaí, SC · {t.remote}</div>
-            <ul>
-              {t.lrxBullets.map((b, i) => <li key={i}>{b}</li>)}
-            </ul>
-            <div className="tag-row">
-              {LRX_TAGS.map(tag => <span key={tag}>{tag}</span>)}
-            </div>
-          </div>
-        </div>
+        <section id="experience">
+          <h2>{t.experienceLabel}</h2>
+          <Entry logo={UNIVALI_LOGO} title="LITE / Univali" subtitle={t.liteRole} location={t.liteLocation} period={t.litePeriod}
+            bullets={t.liteBullets} tags={LITE_TAGS} />
+          <Entry logo={LRX_LOGO} title="LRX TECH" subtitle={`${t.lrxRole}, freelance`} location={t.remote} period={t.lrxPeriod}
+            bullets={t.lrxBullets} tags={LRX_TAGS} />
+        </section>
 
-        <div className="block">
-          <div className="block-label">✦ <span>{t.projectsLabel}</span></div>
-          {t.projects.map((p, i) => (
-            <div className={`card${p.id === 'cyber-scanning' ? ' project-cover-wrap' : ''}`} key={i}>
-              {p.id === 'cyber-scanning' && <CyberScanCover />}
-              <div className="card-head">
-                <div className="card-title sm">{p.title}{p.status ? ` ${p.status}` : ''}</div>
-              </div>
-              <p>{p.desc}</p>
-              <div className="tag-row">
-                {p.tags.map(tag => <span key={tag}>{tag}</span>)}
-              </div>
-              {p.link && (
-                <a className="cta" href={p.link} target="_blank" rel="noopener">
-                  {t.repoLabel} →
-                </a>
-              )}
-            </div>
-          ))}
-        </div>
-
-        <div className="block">
-          <div className="block-label">✎ <span>{t.eduLabel}</span></div>
-          <div className="card">
-            <div className="card-head">
-              <div className="card-title sm">Universidade do Vale do Itajaí — UNIVALI</div>
-              <div className="card-period">2026 — 2028</div>
-            </div>
-            <div className="card-sub" style={{ fontSize: '14.5px', fontWeight: 700, color: 'var(--pf-text)' }}>
-              {t.eduCourse}
-            </div>
-          </div>
-        </div>
-
-        <div className="block">
-          <div className="block-label">⚔ <span>{t.volLabel}</span></div>
-          <div className="card">
-            <div className="card-head">
-              <div className="card-title sm">Servidor dos Programadores</div>
-              <div className="card-sub">{t.volRole}</div>
-              <div className="card-period">{t.volPeriod}</div>
-            </div>
-            <p>{t.volDesc}</p>
-            <a className="cta" href="https://discord.gg/programador" target="_blank" rel="noopener">
-              {t.volCta} →
-            </a>
-          </div>
-        </div>
-
-        <div className="block">
-          <div className="block-label">⚑ <span>{t.extraLabel}</span></div>
-          <div className="card">
-            <ul>
-              {t.extraBullets.map((b, i) => <li key={i}>{b}</li>)}
-            </ul>
-          </div>
-        </div>
-
-        <div className="block">
-          <div className="block-label">✎ <span>{t.skillsLabel}</span></div>
-          <div className="skills-grid">
+        <section id="skills">
+          <h2>{t.skillsLabel}</h2>
+          <div className="skills">
             {t.skillGroups.map((g, i) => (
-              <div key={i} className="skill-group">
-                <div className="name">{g.name}</div>
-                <div className="items">
-                  {g.items.map((it, j) => <span key={j}>{it}</span>)}
-                </div>
-              </div>
+              <SkillGroup key={g.name} group={g} icon={GROUP_ICONS[i]} delay={i ? ((i - 1) % 2) * 100 : 0} />
             ))}
           </div>
-        </div>
+        </section>
+
+        <section id="education">
+          <h2>{t.eduLabel}</h2>
+          <Entry logo={UNIVALI_LOGO} title="Universidade do Vale do Itajaí (Univali)" subtitle={t.eduCourse} period="2026 – 2028" />
+        </section>
+
+        <section id="community">
+          <h2>{t.communityTitle}</h2>
+          <Entry icon="code" title="Servidor dos Programadores" subtitle={t.volRole} period={t.volPeriod}>
+            <p>{t.volDesc}</p>
+            <a className="text-link" href={LINKS.discord} target="_blank" rel="noopener">
+              {t.discordCta} <Icon name="external" size={16} />
+            </a>
+          </Entry>
+          {t.extras.map(e => <Entry key={e.title} icon={e.icon} title={e.title}><p>{e.desc}</p></Entry>)}
+        </section>
       </div>
     </section>
   )

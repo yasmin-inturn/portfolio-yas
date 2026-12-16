@@ -2,7 +2,7 @@
 
 > Desenvolvedora Back-end · Estudante de Sistemas para Internet na UNIVALI · Criadora de conteúdo tech
 
-Portfólio pessoal em **React** com estética cute-pixel: rosa, arredondado e com um quê retrô — mas por baixo do glacê tem fundo de fluido em WebGL, transições coreografadas com GSAP e um bocado de cuidado com performance e acessibilidade.
+Portfólio pessoal em **React**, com visual limpo, rosa como cor de destaque e cards em estilo de editor de código.
 
 ![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=white&labelColor=2e1f29)
 ![Vite](https://img.shields.io/badge/Vite-5-646CFF?logo=vite&logoColor=white&labelColor=2e1f29)
@@ -15,16 +15,19 @@ Portfólio pessoal em **React** com estética cute-pixel: rosa, arredondado e co
 
 | Seção | O que rola |
 |---|---|
-| **Início** | Hero com nome animado, card de código `developer.ts`, marquee da stack e strips de redes/comunidade |
-| **Sobre** | Trajetória, função atual, formação, voluntariado e expertise técnica em grupos |
-| **Contato** | Cards clicáveis — e-mail, GitHub, LinkedIn, Instagram e TikTok |
+| **Início** | Apresentação, card `developer.ts`, tecnologias, projetos e comunidade |
+| **Sobre** | Experiência, habilidades técnicas, formação e comunidade |
+| **Projetos** | Cada projeto com destaques técnicos, tecnologias e repositório |
+| **Contato** | E-mail, LinkedIn, GitHub, Instagram e TikTok |
 
 ### Detalhes que fazem a diferença
 
-- **Nome com ciclo de tipografias** — o título do hero alterna automaticamente entre 7 fontes (arredondada, serifada, itálica, mono, grotesk, manuscrita e pixel) com micro-transição de blur, sem nunca mudar o texto. Cada fonte tem tamanho calibrado para não causar *layout shift*.
-- **Fundo líquido interativo** — simulação de fluido em WebGL (three.js) que reage ao mouse e "passeia" sozinha quando ninguém interage. Pausa quando a aba fica oculta ou sai da viewport.
+- **Títulos com ciclo de tipografias**: o título de cada página alterna entre 8 fontes, com altura fixa para nada em volta se mexer.
+- **Índice animado no Sobre**: acompanha a rolagem e desliza até a seção que está sendo lida.
+- **Link próprio por página**: `#/sobre`, `#/projetos` e `#/contato` podem ser compartilhados, e o botão voltar funciona.
+- **Fundo líquido interativo** — na página inicial, simulação de fluido em WebGL (three.js) que reage ao mouse e "passeia" sozinha quando ninguém interage. Pausa quando a aba fica oculta ou sai da viewport.
 - **Modo torradeira™** — se o WebGL estiver rodando por software (SwiftShader/llvmpipe), não existir, ou o visitante preferir movimento reduzido, o fundo líquido nem monta. Ninguém merece 100% de CPU.
-- **Transições de view fluidas** — fade + deslize entre as abas via GSAP, à prova de cliques impacientes no meio da animação.
+- **Transições de view fluidas** — fade + deslize entre as páginas via GSAP.
 - **Scrollbar sempre presente** — evita que a viewport mude de largura entre views (o que resetava a simulação do fundo e deslocava o layout).
 - **Bilíngue** 🇧🇷/🇺🇸 — todo o conteúdo em PT e EN, com preferência salva em `localStorage`.
 - **Tema claro/escuro** — paleta inteira em CSS custom properties, troca com um clique e também persiste.
@@ -32,21 +35,20 @@ Portfólio pessoal em **React** com estética cute-pixel: rosa, arredondado e co
 
 ## 🎨 Design
 
-**Paleta (modo claro)**
+**Paleta**
 
-| Cor | Hex | Uso |
+| Uso | Claro | Escuro |
 |---|---|---|
-| Rosa bebê | `#fdf1f7` | Fundo |
-| Rosa accent | `#f3a6c8` | Destaques |
-| Rosa escuro | `#d97aa6` | Botões e links |
-| Framboesa | `#b04f80` | Títulos |
-| Cacau rosado | `#2e1f29` | Card de código |
+| Fundo | `#fcfafb` | `#141015` |
+| Superfície | `#ffffff` | `#1c171d` |
+| Títulos | `#21171d` | `#f7f1f4` |
+| Texto | `#4b3e46` | `#cfc3ca` |
+| Destaque | `#b03a70` | `#f3a6c8` |
 
 **Tipografia**
 
-- [Baloo 2](https://fonts.google.com/specimen/Baloo+2) — corpo e títulos (arredondada, simpática)
-- [Press Start 2P](https://fonts.google.com/specimen/Press+Start+2P) — labels e botões (pixel, retrô)
-- Playfair Display, Space Grotesk, JetBrains Mono e Caveat — participações especiais no ciclo do nome ✨
+- [Figtree](https://fonts.google.com/specimen/Figtree): títulos e texto
+- [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono): código
 
 ## Rodando local
 
@@ -69,14 +71,16 @@ portfolio-yas/
     ├── main.jsx                # bootstrap React
     ├── App.jsx                 # views, tema, idioma e transições GSAP
     ├── i18n.js                 # todos os textos em PT e EN
+    ├── links.js                # redes, currículos e rotas
     ├── index.css               # design system (custom properties + tema dark)
     └── components/
-        ├── PillNav.jsx/.css    # navegação em pílulas com hover animado
+        ├── Header.jsx          # navegação (barra inferior no celular)
+        ├── Footer.jsx
+        ├── Icon.jsx            # ícones de interface e de marcas
+        ├── ProjectCard.jsx     # card usado em Início e Projetos
+        ├── ProjectCover.jsx/.css # capas dos projetos
         ├── LiquidEther.jsx/.css# fundo de fluido WebGL (three.js)
-        └── views/
-            ├── Home.jsx        # hero, ciclo de fontes, marquee, strips
-            ├── About.jsx       # sobre, experiência, skills
-            └── Contact.jsx     # cards de contato
+        └── views/              # Home, About, Projects e Contact
 ```
 
 ## Contato
