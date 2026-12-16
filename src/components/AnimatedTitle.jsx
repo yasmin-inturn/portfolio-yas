@@ -7,6 +7,8 @@ const FONT_FACES = [
 ]
 const FONTS = ['nf-base', 'nf-serif', 'nf-mono', 'nf-baloo', 'nf-hand', 'nf-grotesk', 'nf-serif-italic', 'nf-pixel']
 
+const FITS_UP_TO = 14 // caracteres que cabem no tamanho original
+
 // O título troca de fonte sozinho. A altura é fixa no CSS, então nada em volta se mexe.
 export default function AnimatedTitle({ children }) {
   const [index, setIndex] = useState(0)
@@ -24,8 +26,10 @@ export default function AnimatedTitle({ children }) {
     }
   }, [])
 
+  const fit = Math.min(1, FITS_UP_TO / children.length)
+
   return (
-    <h1 className="animated-title" aria-label={children}>
+    <h1 className="animated-title" aria-label={children} style={fit < 1 ? { transform: `scale(${fit})` } : undefined}>
       <span key={index} className={FONTS[index]} aria-hidden="true">{children}</span>
     </h1>
   )

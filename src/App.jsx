@@ -1,7 +1,8 @@
-import { useState, useEffect, useLayoutEffect, useRef, lazy, Suspense } from 'react'
+import { useState, useEffect, useLayoutEffect, useMemo, useRef, lazy, Suspense } from 'react'
 import { gsap } from 'gsap'
 import Header from './components/Header'
 import Footer from './components/Footer'
+import { HEX_COLOR } from './hexColor'
 import { T } from './i18n'
 import { viewFromHash } from './links'
 
@@ -11,8 +12,17 @@ const Projects = lazy(() => import('./components/views/Projects'))
 const Contact = lazy(() => import('./components/views/Contact'))
 const LiquidEther = lazy(() => import('./components/LiquidEther'))
 
-// Fora do componente: uma lista nova a cada render reiniciaria a simulação.
 const FLUID_COLORS = ['#d63c83', '#f062a4', '#ff9cc8', '#ffd3e8']
+
+const ACCENTS = { light: '#b03a70', dark: '#f3a6c8' } // iguais ao --accent do CSS
+
+const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16))
+const lighten = (hex, amount) =>
+  '#' + rgb(hex).map(v => Math.round(v + (255 - v) * amount).toString(16).padStart(2, '0')).join('')
+const readableOn = hex => {
+  const [r, g, b] = rgb(hex)
+  return r * .299 + g * .587 + b * .114 > 150 ? '#1c171d' : '#ffffff'
+}
 
 function canRunLiquidBg() {
   try {
@@ -40,8 +50,12 @@ export default function App() {
   const [view, setView] = useState(() => viewFromHash(window.location.hash))
   const viewRef = useRef(null)
   const isFirstRender = useRef(true)
-  const [theme, setTheme] = useState(() => safeGet('yi-theme', 'light'))
-  const [lang, setLang] = useState(() => safeGet('yi-lang', 'pt'))
+  const [savedTheme, setSavedTheme] = useState(() => safeGet('yi-theme', 'light'))
+  // O que a pessoa mudou pelo card de código. Fica só na memória: recarregar volta ao original.
+  const [edits, setEdits] = useState({})
+  const theme = edits.theme ?? savedTheme
+  const [savedLang, setSavedLang] = useState(() => safeGet('yi-lang', 'pt'))
+  const lang = edits.lang ?? savedLang
   const [isDesktop, setIsDesktop] = useState(() => window.innerWidth > 768)
   const [liquidOk] = useState(canRunLiquidBg)
 
@@ -76,27 +90,52 @@ export default function App() {
     }
   }, [view])
 
-  function toggleTheme() {
-    setTheme(prev => {
-      const next = prev === 'light' ? 'dark' : 'light'
-      safeSet('yi-theme', next)
+  function editSite(field, value) {
+    setEdits(prev => {
+      const next = { ...prev, [field]: value }
+      if (value === undefined) delete next[field]
       return next
     })
   }
 
+  function toggleTheme() {
+    const next = theme === 'light' ? 'dark' : 'light'
+    safeSet('yi-theme', next)
+    setSavedTheme(next)
+    editSite('theme', undefined)
+  }
+
   function toggleLang() {
-    setLang(prev => {
-      const next = prev === 'pt' ? 'en' : 'pt'
-      safeSet('yi-lang', next)
-      document.documentElement.lang = next
-      return next
-    })
+    const next = lang === 'pt' ? 'en' : 'pt'
+    safeSet('yi-lang', next)
+    setSavedLang(next)
+    editSite('lang', undefined)
   }
 
   useEffect(() => { document.documentElement.dataset.pfTheme = theme }, [theme])
   useEffect(() => { document.documentElement.lang = lang }, [lang])
 
   const t = T[lang]
+
+  const customColor = HEX_COLOR.test(edits.color ?? '') ? edits.color : null
+  const site = {
+    name: 'Yasmin Inturn', role: t.heroRole, company: 'LITE / Univali',
+    color: ACCENTS[theme], ...edits, theme, lang,
+    accent: customColor ?? ACCENTS[theme],
+  }
+  const fluidColors = useMemo(
+    () => (customColor ? [0, .2, .45, .75].map(amount => lighten(customColor, amount)) : FLUID_COLORS),
+    [customColor],
+  )
+
+  useEffect(() => {
+    const { style } = document.documentElement
+    const vars = { '--accent': customColor, '--code-accent': customColor, '--on-accent': customColor && readableOn(customColor) }
+    for (const [name, value] of Object.entries(vars)) {
+      if (value) style.setProperty(name, value)
+      else style.removeProperty(name)
+    }
+  }, [customColor])
 
   useEffect(() => {
     const page = { about: t.navAbout, projects: t.navProjects, contact: t.navContact }[view]
@@ -109,7 +148,7 @@ export default function App() {
         <div className="liquid-global-bg">
           <Suspense fallback={null}>
             <LiquidEther
-              colors={FLUID_COLORS}
+              colors={fluidColors}
               mouseForce={20}
               cursorSize={100}
               resolution={0.5}
@@ -130,7 +169,16 @@ export default function App() {
         <main>
           <div ref={viewRef}>
             <Suspense fallback={null}>
-              {view === 'home' && <Home t={t} lang={lang} />}
+              {view === 'home' && (
+                <Home
+                  t={t}
+                  lang={lang}
+                  site={site}
+                  edited={Object.keys(edits).length > 0}
+                  onEdit={editSite}
+                  onReset={() => setEdits({})}
+                />
+              )}
               {view === 'about' && <About t={t} />}
               {view === 'projects' && <Projects t={t} />}
               {view === 'contact' && <Contact t={t} />}

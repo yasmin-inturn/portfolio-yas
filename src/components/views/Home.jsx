@@ -1,4 +1,5 @@
 import AnimatedTitle from '../AnimatedTitle'
+import CodeCard from '../CodeCard'
 import Icon from '../Icon'
 import ProjectCard from '../ProjectCard'
 import Reveal from '../Reveal'
@@ -10,39 +11,13 @@ const STACK = [
   ['git', 'Git'], ['tailwind', 'Tailwind CSS'], ['vite', 'Vite'], ['selenium', 'Selenium'],
 ]
 
-const Str = ({ children }) => <span className="tok-str">"{children}"</span>
-const Prop = ({ name, children }) => <>{'  '}<span className="tok-key">{name}</span>: {children},</>
-
-function CodeCard({ t }) {
-  const lines = [
-    <><span className="tok-kw">const</span> <span className="tok-prop">yasmin</span> = {'{'}</>,
-    <Prop name="role"><Str>Back-end Developer</Str></Prop>,
-    <Prop name="company"><Str>LITE / Univali</Str></Prop>,
-    <Prop name="stack">[<Str>Node.js</Str>, <Str>PostgreSQL</Str>, <Str>React</Str>]</Prop>,
-    <Prop name="focus">[<Str>APIs</Str>, <Str>CI/CD</Str>]</Prop>,
-    <Prop name="studying"><Str>Internet Systems</Str></Prop>,
-    <Prop name="location"><Str>Itajaí, SC</Str></Prop>,
-    <Prop name="status"><Str>Open to work</Str></Prop>,
-    <>{'}'} <span className="tok-cmt">// {t.codeComment}</span></>,
-  ]
-  return (
-    <div className="code-card">
-      <div className="code-bar">
-        <span className="dot red" /><span className="dot yellow" /><span className="dot green" />
-        <span className="code-file">developer.ts</span>
-      </div>
-      <pre><code>{lines.map((line, i) => <span className="code-line" key={i} style={{ '--i': i }}>{line}</span>)}</code></pre>
-    </div>
-  )
-}
-
-export default function Home({ t, lang }) {
+export default function Home({ t, lang, site, edited, onEdit, onReset }) {
   return (
     <section className="home">
       <div className="hero">
         <div className="hero-copy">
-          <AnimatedTitle>Yasmin Inturn</AnimatedTitle>
-          <p className="hero-role">{t.heroRole} <span className="company">LITE / Univali</span></p>
+          <AnimatedTitle>{site.name}</AnimatedTitle>
+          <p className="hero-role">{site.role}, {t.heroIntern} <span className="company">{site.company}</span></p>
           <p className="hero-desc">{t.heroDesc}</p>
           <div className="hero-cta">
             <a className="btn btn-primary" href={ROUTES.projects}>{t.heroProjects}</a>
@@ -51,7 +26,7 @@ export default function Home({ t, lang }) {
             </a>
           </div>
         </div>
-        <CodeCard t={t} />
+        <CodeCard t={t} site={site} edited={edited} onEdit={onEdit} onReset={onReset} />
       </div>
 
       <div className="marquee" role="list" aria-label={t.stackLabel}>

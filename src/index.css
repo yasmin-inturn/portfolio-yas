@@ -234,7 +234,7 @@ main {
 }
 .reveal.is-shown { opacity: 1; transform: none; }
 
-.animated-title { height: 1.25em; white-space: nowrap; }
+.animated-title { transform-origin: 0 50%; height: 1.25em; white-space: nowrap; }
 .animated-title span { display: inline-block; line-height: 1.25; animation: font-swap .38s ease; }
 @keyframes font-swap {
   from { opacity: .2; filter: blur(7px); transform: translateY(5px) scale(.985); }
@@ -259,7 +259,7 @@ main {
   min-height: calc(100vh - 270px);
   padding-top: 24px;
 }
-.hero-copy { display: flex; flex-direction: column; }
+.hero-copy { display: flex; flex-direction: column; min-width: 0; }
 .hero h1 { font-size: 62px; letter-spacing: -.035em; }
 .hero-role { margin-top: 20px; font-size: 18px; font-weight: 500; color: var(--heading); }
 .company {
@@ -274,11 +274,16 @@ main {
 .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
 
 .code-card {
+  --mx: 85%;
+  --my: 0%;
   min-width: 0;
   overflow: hidden;
-  background: var(--code-bg);
-  border: 1px solid var(--code-border);
+  border: 1.5px solid transparent;
   border-radius: 14px;
+  background:
+    radial-gradient(420px circle at var(--mx) var(--my), color-mix(in srgb, var(--code-accent) 13%, transparent), transparent 70%) padding-box,
+    linear-gradient(var(--code-bg), var(--code-bg)) padding-box,
+    radial-gradient(320px circle at var(--mx) var(--my), var(--code-accent), var(--code-border) 75%) border-box;
   color: var(--code-text);
 }
 .code-bar {
@@ -289,15 +294,18 @@ main {
   border-bottom: 1px solid var(--code-border);
 }
 .code-file { margin-left: 8px; font-family: var(--mono); font-size: 13px; color: var(--code-muted); }
-.code-card pre { padding: 24px 20px; overflow-x: auto; }
-.code-card code { counter-reset: line; font-family: var(--mono); font-size: 14.5px; line-height: 1.95; }
-.code-line {
+.code-card pre { padding: 20px 0; overflow-x: auto; scrollbar-width: none; }
+.code-card code {
+  position: relative;
   display: block;
-  counter-increment: line;
-  animation: code-in .4s ease backwards;
-  animation-delay: calc(var(--i) * 90ms + 200ms);
+  width: max-content;
+  min-width: 100%;
+  counter-reset: line;
+  font-family: var(--mono);
+  font-size: 14.5px;
+  line-height: 2em;
 }
-@keyframes code-in { from { opacity: 0; transform: translateX(-12px); } }
+.code-line { position: relative; display: block; height: 2em; padding: 0 20px; counter-increment: line; cursor: default; }
 .code-line::before {
   content: counter(line);
   display: inline-block;
@@ -307,6 +315,53 @@ main {
   color: var(--code-muted);
   opacity: .6;
 }
+.code-line:hover, .code-line:focus-within { background: color-mix(in srgb, var(--code-accent) 9%, transparent); }
+.code-line:focus-within { box-shadow: inset 2px 0 0 var(--code-accent); }
+.code-line { animation: code-in .4s ease backwards; animation-delay: calc(var(--i) * 70ms); }
+@keyframes code-in { from { opacity: 0; transform: translateX(-12px); } }
+
+.code-edit {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px dashed color-mix(in srgb, var(--code-accent) 60%, transparent);
+  border-radius: 0;
+  background: none;
+  font: inherit;
+  line-height: 1.4;
+  color: inherit;
+  caret-color: var(--code-accent);
+}
+button.code-edit { color: #a9d6a0; }
+input.code-edit { cursor: text; }
+.code-edit:hover { border-bottom-style: solid; border-bottom-color: var(--code-accent); }
+.code-edit:focus { outline: none; border-bottom: 1px solid var(--code-accent); background: color-mix(in srgb, var(--code-accent) 18%, transparent); }
+.code-swatch {
+  width: 16px;
+  height: 16px;
+  margin: 0 8px 0 0;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / .5);
+  border-radius: 4px;
+  background: none;
+  vertical-align: -2px;
+  cursor: pointer;
+}
+.code-swatch::-webkit-color-swatch-wrapper { padding: 0; }
+.code-swatch::-webkit-color-swatch { border: 0; border-radius: 3px; }
+
+.code-status {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 20px;
+  border-top: 1px solid var(--code-border);
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--code-muted);
+}
+.code-status button { color: var(--code-accent); }
+.code-status button:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 .marquee {
   margin-top: -48px;
@@ -552,8 +607,9 @@ html[data-pf-theme="dark"] .skill-group li .icon { color: color-mix(in srgb, var
   .hero h1 { font-size: 42px; }
   .page { padding: 24px 0 72px; }
   .home { padding-bottom: 72px; }
-  .code-card code { font-size: 12.5px; }
-  .code-card pre { padding: 18px 14px; }
+  .code-card code { font-size: 11.5px; }
+  .code-card pre { padding: 14px 0; }
+  .code-line { padding: 0 14px; }
   .code-line::before { margin-right: 1em; }
   .project-grid, .community-discord { grid-template-columns: 1fr; }
   .project-detailed .project-body { padding: 24px; }

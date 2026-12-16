@@ -31,6 +31,8 @@ export default function LiquidEther({
   const isVisibleRef = useRef(true);
   const resizeRafRef = useRef(null);
 
+  const paletteRef = useRef(null);
+
   useEffect(() => {
     if (!mountRef.current) return;
 
@@ -65,6 +67,7 @@ export default function LiquidEther({
     }
 
     const paletteTex = makePaletteTexture(colors);
+    paletteRef.current = paletteTex;
     const bgVec4 = new THREE.Vector4(0, 0, 0, 0);
 
     class CommonClass {
@@ -1086,9 +1089,20 @@ export default function LiquidEther({
   }, [
     BFECC, cursorSize, dt, isBounce, isViscous,
     iterationsPoisson, iterationsViscous, mouseForce,
-    resolution, viscous, colors, autoDemo, autoSpeed,
+    resolution, viscous, autoDemo, autoSpeed,
     autoIntensity, takeoverDuration, autoResumeDelay, autoRampDuration
   ]);
+
+  // Troca as cores na própria textura, sem reiniciar a simulação.
+  useEffect(() => {
+    const tex = paletteRef.current;
+    if (!tex || tex.image.width !== colors.length) return;
+    colors.forEach((stop, i) => {
+      const c = new THREE.Color(stop);
+      tex.image.data.set([c.r, c.g, c.b].map(v => Math.round(v * 255)), i * 4);
+    });
+    tex.needsUpdate = true;
+  }, [colors]);
 
   useEffect(() => {
     const webgl = webglRef.current;
