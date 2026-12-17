@@ -92,7 +92,7 @@ export default function CodeCard({ t, site, edited, onEdit, onReset }) {
       </div>
       <pre><code>{lines.map((line, i) => <span className="code-line" key={i} style={{ '--i': i }}>{line}</span>)}</code></pre>
       <div className="code-status">
-        <span>{edited ? t.codeEdited : t.codeHint}</span>
+        <span className={edited ? 'is-edited' : undefined}>{edited ? t.codeEdited : t.codeHint}</span>
         {edited && <button type="button" onClick={onReset}>{t.codeReset}</button>}
       </div>
     </div>

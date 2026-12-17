@@ -7,6 +7,13 @@ export const LINKS = {
   discord: 'https://discord.gg/programador',
 }
 
+// No celular abre o app de e-mail. No computador, o Gmail: lá o mailto não faz nada sem um programa configurado.
+export function writeEmailLink() {
+  return window.matchMedia('(pointer: coarse)').matches
+    ? `mailto:${LINKS.email}`
+    : `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(LINKS.email)}`
+}
+
 export const CV_FILES = {
   pt: '/assets/cv/yasmin-inturn-cv-pt.pdf',
   en: '/assets/cv/yasmin-inturn-cv-en.pdf',

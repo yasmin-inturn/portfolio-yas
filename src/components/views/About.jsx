@@ -34,7 +34,7 @@ function Entry({ logo, icon, title, subtitle, period, location, bullets, tags, c
   )
 }
 
-export default function About({ t }) {
+export default function About({ t, emailCopied, onCopyEmail }) {
   const sections = [
     { id: 'experience', icon: 'briefcase', label: t.experienceLabel },
     { id: 'skills', icon: 'code', label: t.skillsLabel },
@@ -60,7 +60,9 @@ export default function About({ t }) {
           <div className="about-links">
             <a className="btn" href={LINKS.github} target="_blank" rel="noopener"><Icon name="github" size={16} /> GitHub</a>
             <a className="btn" href={LINKS.linkedin} target="_blank" rel="noopener"><Icon name="linkedin" size={15} /> LinkedIn</a>
-            <a className="btn" href={`mailto:${LINKS.email}`}><Icon name="mail" size={16} /> Email</a>
+            <button type="button" className="btn" onClick={onCopyEmail} title={t.emailCopy}>
+              <Icon name={emailCopied ? 'check' : 'mail'} size={16} /> Email
+            </button>
           </div>
           <p>{t.intro1}</p>
           <p>{t.intro2}</p>

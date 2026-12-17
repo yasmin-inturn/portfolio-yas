@@ -24,6 +24,7 @@ Portfólio pessoal em **React**, com visual limpo, rosa como cor de destaque e c
 
 - **Títulos com ciclo de tipografias**: o título de cada página alterna entre 8 fontes, com altura fixa para nada em volta se mexer.
 - **Terminal editável**: mudar um valor do `developer.ts` (nome, cargo, cor, tema, idioma) muda o site na hora. Nada é salvo, recarregar volta ao original.
+- **Abre na língua de quem visita**: português para navegadores em português e inglês para todos os outros. A escolha no botão PT/EN fica salva.
 - **Índice animado no Sobre**: acompanha a rolagem e desliza até a seção que está sendo lida.
 - **Link próprio por página**: `#/sobre`, `#/projetos` e `#/contato` podem ser compartilhados, e o botão voltar funciona.
 - **Fundo líquido interativo** — na página inicial, simulação de fluido em WebGL (three.js) que reage ao mouse e "passeia" sozinha quando ninguém interage. Pausa quando a aba fica oculta ou sai da viewport.

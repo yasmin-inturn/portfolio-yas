@@ -1,6 +1,6 @@
 import AnimatedTitle from '../AnimatedTitle'
 import Icon from '../Icon'
-import { LINKS } from '../../links'
+import { LINKS, writeEmailLink } from '../../links'
 
 const CHANNELS = [
   { icon: 'linkedin', name: 'LinkedIn', value: 'Yasmin Inturn', href: LINKS.linkedin },
@@ -9,13 +9,19 @@ const CHANNELS = [
   { icon: 'tiktok', name: 'TikTok', value: '@yas.int', href: LINKS.tiktok },
 ]
 
-export default function Contact({ t }) {
+export default function Contact({ t, emailCopied, onCopyEmail }) {
   return (
     <section className="page contact">
       <header className="page-head">
         <AnimatedTitle>{t.contactTitle}</AnimatedTitle>
         <p>{t.contactDesc}</p>
-        <a className="contact-email" href={`mailto:${LINKS.email}`}>{LINKS.email}</a>
+        <button type="button" className="contact-email" onClick={onCopyEmail} title={t.emailCopy}>{LINKS.email}</button>
+        <div className="contact-actions">
+          <a className="btn btn-primary" href={writeEmailLink()} target="_blank" rel="noopener"><Icon name="mail" size={17} /> {t.emailWrite}</a>
+          <button type="button" className="btn" onClick={onCopyEmail}>
+            <Icon name={emailCopied ? 'check' : 'copy'} size={16} /> {t.emailCopy}
+          </button>
+        </div>
       </header>
       <ul className="channels">
         {CHANNELS.map(c => (

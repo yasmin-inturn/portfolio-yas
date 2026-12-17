@@ -2,9 +2,10 @@ import { useState, useEffect, useLayoutEffect, useMemo, useRef, lazy, Suspense }
 import { gsap } from 'gsap'
 import Header from './components/Header'
 import Footer from './components/Footer'
+import EmailToast from './components/EmailToast'
 import { HEX_COLOR } from './hexColor'
 import { T } from './i18n'
-import { viewFromHash } from './links'
+import { LINKS, viewFromHash } from './links'
 
 const Home = lazy(() => import('./components/views/Home'))
 const About = lazy(() => import('./components/views/About'))
@@ -46,6 +47,13 @@ function safeSet(key, value) {
   try { localStorage.setItem(key, value) } catch {}
 }
 
+// Vale a última escolha no botão PT/EN. Sem ela, a língua do navegador: português ou, para qualquer outra, inglês.
+function initialLang() {
+  const saved = safeGet('yi-lang', null)
+  if (saved === 'pt' || saved === 'en') return saved
+  return /^pt\b/i.test(navigator.language) ? 'pt' : 'en'
+}
+
 export default function App() {
   const [view, setView] = useState(() => viewFromHash(window.location.hash))
   const viewRef = useRef(null)
@@ -54,7 +62,7 @@ export default function App() {
   // O que a pessoa mudou pelo card de código. Fica só na memória: recarregar volta ao original.
   const [edits, setEdits] = useState({})
   const theme = edits.theme ?? savedTheme
-  const [savedLang, setSavedLang] = useState(() => safeGet('yi-lang', 'pt'))
+  const [savedLang, setSavedLang] = useState(initialLang)
   const lang = edits.lang ?? savedLang
   const [isDesktop, setIsDesktop] = useState(() => window.innerWidth > 768)
   const [liquidOk] = useState(canRunLiquidBg)
@@ -89,6 +97,19 @@ export default function App() {
       gsap.set(el, { clearProps: 'all' })
     }
   }, [view])
+
+  const [emailStatus, setEmailStatus] = useState(null)
+  const emailTimer = useRef()
+
+  async function copyEmail() {
+    let status = 'copied'
+    try { await navigator.clipboard.writeText(LINKS.email) } catch { status = 'failed' }
+    setEmailStatus(status)
+    clearTimeout(emailTimer.current)
+    emailTimer.current = setTimeout(() => setEmailStatus(null), 6000)
+  }
+
+  const emailProps = { emailCopied: emailStatus === 'copied', onCopyEmail: copyEmail }
 
   function editSite(field, value) {
     setEdits(prev => {
@@ -179,13 +200,14 @@ export default function App() {
                   onReset={() => setEdits({})}
                 />
               )}
-              {view === 'about' && <About t={t} />}
+              {view === 'about' && <About t={t} {...emailProps} />}
               {view === 'projects' && <Projects t={t} />}
-              {view === 'contact' && <Contact t={t} />}
+              {view === 'contact' && <Contact t={t} {...emailProps} />}
             </Suspense>
           </div>
         </main>
-        <Footer t={t} />
+        <Footer t={t} onCopyEmail={copyEmail} />
+        <EmailToast t={t} status={emailStatus} />
       </div>
     </>
   )
