@@ -52,7 +52,7 @@ export const T = {
         id: 'bolha',
         title: 'Bolha',
         status: 'Em desenvolvimento',
-        desc: 'Aplicativo de produtividade pensado para pessoas ansiosas, com versões mobile e web.',
+        desc: 'Aplicativo de produtividade sem cobrança, para organizar as ideias e separar o que importa. Tem versões mobile e web.',
         highlights: [
           'API em NestJS com banco de dados PostgreSQL',
           'Aplicativo mobile em Expo e versão web em Next.js',
@@ -157,7 +157,7 @@ export const T = {
         id: 'bolha',
         title: 'Bolha',
         status: 'In development',
-        desc: 'A productivity app designed for anxious people, with mobile and web versions.',
+        desc: 'A no-pressure productivity app for organizing your ideas and sorting out what matters. On mobile and web.',
         highlights: [
           'NestJS API with a PostgreSQL database',
           'Mobile app in Expo and web version in Next.js',
